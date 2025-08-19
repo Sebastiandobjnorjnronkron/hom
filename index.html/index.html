@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tienda Gamer</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #a8d8ff; /* celeste pastel */
+        color: #111;
+      }
+
+      header {
+        background-color: #000;
+        color: #fff;
+        padding: 15px;
+        text-align: center;
+        position: relative;
+      }
+
+      /* Botón hamburguesa */
+      .menu-btn {
+        position: absolute;
+        left: 20px;
+        top: 15px;
+        font-size: 25px;
+        cursor: pointer;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        background: #111;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 200px;
+        padding: 10px;
+        border-radius: 0 0 10px 0;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        padding: 10px;
+        display: block;
+      }
+
+      nav a:hover {
+        background: #ff007f;
+        border-radius: 5px;
+      }
+
+      section {
+        display: none;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      section.active {
+        display: block;
+      }
+
+      /* Inicio con imagen gamer */
+      .inicio-contenido {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .inicio-contenido .texto {
+        flex: 1;
+        min-width: 280px;
+        text-align: left;
+      }
+
+      .inicio-contenido .imagen {
+        flex: 1;
+        min-width: 280px;
+        text-align: center;
+      }
+
+      .inicio-contenido .imagen img {
+        max-width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Productos */
+      .productos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .producto {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .producto img {
+        width: 100%;
+        border-radius: 10px;
+      }
+
+      .producto h3 {
+        margin: 10px 0;
+        color: #000;
+      }
+
+      /* Contacto */
+      form {
+        max-width: 600px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      form input,
+      form textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      form button {
+        background: #ff007f;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      form button:hover {
+        background: #cc0066;
+      }
+
+      .mapa {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="menu-btn">&#9776;</span>
+      <h1>Gamer Store</h1>
+    </header>
+
+    <nav id="menu">
+      <a href="#" onclick="mostrarSeccion('inicio')">Inicio</a>
+      <a href="#" onclick="mostrarSeccion('productos')">Productos</a>
+      <a href="#" onclick="mostrarSeccion('contacto')">Contáctanos</a>
+    </nav>
+
+    <!-- Secciones -->
+    <section id="inicio" class="active">
+      <div class="inicio-contenido">
+        <div class="texto">
+          <h2>Bienvenido a Gamer Store</h2>
+          <p>
+            Somos una tienda dedicada a la venta de accesorios gamer de alta
+            calidad: mouse, teclados y cases gaming. Nuestro objetivo es
+            ofrecerte los mejores productos para que disfrutes al máximo tus
+            partidas.
+          </p>
+        </div>
+        <div class="imagen">
+          <img src="logo.jpg" alt="Setup Gamer" />
+        </div>
+      </div>
+    </section>
+
+    <section id="productos">
+      <h2>Nuestros Productos</h2>
+      <div class="productos">
+        <div class="producto">
+          <img src="mouse.jpg" alt="Mouse Gamer" />
+          <h3>Mouse Gamer RGB</h3>
+          <p>Precisión y velocidad para tus juegos.</p>
+          <strong>$40</strong>
+        </div>
+        <div class="producto">
+          <img src="teclado.jpg" alt="Teclado Gamer" />
+          <h3>Teclado Mecánico</h3>
+          <p>Switches de alto rendimiento y retroiluminación.</p>
+          <strong>$80</strong>
+        </div>
+        <div class="producto">
+          <img src="case.jpg" alt="Case Gamer" />
+          <h3>Case Gamer RGB</h3>
+          <p>Diseño moderno y flujo de aire optimizado.</p>
+          <strong>$120</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contáctanos</h2>
+      <form>
+        <label>Nombre:</label>
+        <input type="text" required />
+        <label>Correo Electrónico:</label>
+        <input type="email" required />
+        <label>Mensaje:</label>
+        <textarea rows="5" required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+
+      <div class="mapa">
+        <p><strong>Teléfono:</strong> +1 111 111</p>
+        <p><strong>Dirección:</strong> San isidro Lima Perú</p>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.154067226031!2d-77.03785202576853!3d-12.09816514414942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c86e5f77cde9%3A0xa6b81a4b2ed52b6!2sSan%20Isidro%2C%20Lima%2C%20Per%C3%BA!5e0!3m2!1ses-419!2spe!4v1724099000000!5m2!1ses-419!2spe"
+          width="100%"
+          height="300"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </div>
+    </section>
+
+    <script>
+      // Mostrar/Ocultar menú
+      const menuBtn = document.querySelector(".menu-btn");
+      const menu = document.getElementById("menu");
+
+      menuBtn.addEventListener("click", () => {
+        menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+      });
+
+      // Función para mostrar secciones
+      function mostrarSeccion(id) {
+        document
+          .querySelectorAll("section")
+          .forEach((sec) => sec.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        menu.style.display = "none"; // Cierra el menú al seleccionar
+      }
+    </script>
+  </body>
+</html>
